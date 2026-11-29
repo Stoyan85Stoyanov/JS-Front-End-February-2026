@@ -35,14 +35,13 @@ function deleteByEmail() {
 
     let isFound = false;
 
-    for (const tdElement of emailTdElement) {
-
-        if (tdElement.textContent === email) {
-            tdElement.parentElement.remove();
-            resultDivElement.textContent = 'Deleted.';
-            isFound = true;
-        }
-    }  
+    emailTdElement.forEach(tdElement => {
+    if (tdElement.textContent === email) {
+        tdElement.parentElement.remove();
+        resultDivElement.textContent = 'Deleted.';
+        isFound = true;
+    }
+});
 
     if (!isFound) {
         resultDivElement.textContent = 'Not found.';
