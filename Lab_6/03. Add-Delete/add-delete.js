@@ -41,10 +41,9 @@ function addItem() {
     
     const ulElement = document.querySelector('#items');
     const inputElement = document.querySelector('#newItemText');
-    const text = inputElement.value.trim();
     const newLiElement = document.createElement('li');
 
-    newLiElement.textContent = text;
+    newLiElement.textContent = inputElement.value.trim();
 
     const deleteA_Element = document.createElement('a');
     deleteA_Element.href = '#';
