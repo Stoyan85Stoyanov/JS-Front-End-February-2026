@@ -20,7 +20,7 @@
 function attachGradientEvents() {
 
     const gradientDivEL = document.querySelector('#gradient');
-    const resultDivEl = document.querySelector('#result');
+    const resultDivElement = document.querySelector('#result');
 
     gradientDivEL.addEventListener('mousemove', handleMouseMove);
 
@@ -28,9 +28,7 @@ function attachGradientEvents() {
 
         const cursorDistanceFromLeft = event.offsetX;
 
-        const divElWidth = event.target.clientWidth;
-
-        const percent = Math.floor(cursorDistanceFromLeft / divElWidth * 100);
-        resultDivEl.textContent = `${percent}%`;
+        const percent = Math.floor(cursorDistanceFromLeft / event.target.clientWidth * 100);
+        resultDivElement.textContent = `${percent}%`;
     }
 }
