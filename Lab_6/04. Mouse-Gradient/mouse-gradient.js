@@ -28,7 +28,7 @@ function attachGradientEvents() {
 
         const cursorDistanceFromLeft = event.offsetX;
 
-        const percent = Math.floor(cursorDistanceFromLeft / event.target.clientWidth * 100);
-        resultDivElement.textContent = `${percent}%`;
+        // const percent = Math.floor(cursorDistanceFromLeft / event.target.clientWidth * 100);
+        resultDivElement.textContent = `${Math.floor(cursorDistanceFromLeft / event.target.clientWidth * 100)}%`;
     }
 }
