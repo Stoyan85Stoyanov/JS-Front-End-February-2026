@@ -25,10 +25,7 @@ function attachGradientEvents() {
     gradientDivEL.addEventListener('mousemove', handleMouseMove);
 
     function handleMouseMove(event) {
-
-        const cursorDistanceFromLeft = event.offsetX;
-
-        // const percent = Math.floor(cursorDistanceFromLeft / event.target.clientWidth * 100);
-        resultDivElement.textContent = `${Math.floor(cursorDistanceFromLeft / event.target.clientWidth * 100)}%`;
+        
+        resultDivElement.textContent = `${Math.floor(event.offsetX / event.target.clientWidth * 100)}%`;
     }
 }
