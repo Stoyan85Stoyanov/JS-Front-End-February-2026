@@ -61,16 +61,31 @@
 // }
 
 
+// function calculator(number, operator, anotherNumber) {
+
+//     operator === '+'
+//         ? console.log((number + anotherNumber).toFixed(2))
+//         : operator === '-'
+//             ? console.log((number - anotherNumber).toFixed(2))
+//             : operator === '*'
+//                 ? console.log((number * anotherNumber).toFixed(2))
+//                 : console.log((number / anotherNumber).toFixed(2));
+
+// }
+
+
+
 function calculator(number, operator, anotherNumber) {
 
-    operator === '+'
-        ? console.log((number + anotherNumber).toFixed(2))
-        : operator === '-'
-            ? console.log((number - anotherNumber).toFixed(2))
-            : operator === '*'
-                ? console.log((number * anotherNumber).toFixed(2))
-                : console.log((number / anotherNumber).toFixed(2));
-
+    console.log(
+        (operator === '+'
+            ? number + anotherNumber
+            : operator === '-'
+                ? number - anotherNumber
+                : operator === '*'
+                    ? number * anotherNumber
+                    : number / anotherNumber)
+                        .toFixed(2));
 }
 
 
