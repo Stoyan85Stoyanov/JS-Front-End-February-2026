@@ -65,9 +65,7 @@ function bitcoinMining(shift) {
 
     console.log(`Bought bitcoins: ${bitcoinsBought}`);
 
-    if (bitcoinsBought > 0) {
-        console.log(`Day of the first purchased bitcoin: ${firstBitcoinDay}`);
-    }
+    bitcoinsBought > 0 && (console.log(`Day of the first purchased bitcoin: ${firstBitcoinDay}`));
 
     console.log(`Left money: ${totalMoney.toFixed(2)} lv.`);
 }
