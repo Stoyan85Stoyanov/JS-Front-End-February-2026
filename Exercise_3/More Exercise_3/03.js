@@ -5,7 +5,7 @@
 //         return Number.isInteger(distance);
 //     }
 
-    
+
 //     if (isValidDistance(x1, y1, 0, 0)) {
 //         console.log(`{${x1}, ${y1}} to {0, 0} is valid`);
 
@@ -13,7 +13,7 @@
 //         console.log(`{${x1}, ${y1}} to {0, 0} is invalid`);
 //     }
 
-    
+
 //     if (isValidDistance(x2, y2, 0, 0)) {
 //         console.log(`{${x2}, ${y2}} to {0, 0} is valid`);
 
@@ -23,7 +23,7 @@
 
 //     if (isValidDistance(x1, y1, x2, y2)) {
 //         console.log(`{${x1}, ${y1}} to {${x2}, ${y2}} is valid`);
-        
+
 //     } else {
 //         console.log(`{${x1}, ${y1}} to {${x2}, ${y2}} is invalid`);
 //     }
@@ -39,16 +39,16 @@ function pointsValidation([x1, y1, x2, y2]) {
     }
 
     isValidDistance(x1, y1, 0, 0)
-    ? console.log(`{${x1}, ${y1}} to {0, 0} is valid`)
-    : console.log(`{${x1}, ${y1}} to {0, 0} is invalid`);
+        ? console.log(`{${x1}, ${y1}} to {0, 0} is valid`)
+        : console.log(`{${x1}, ${y1}} to {0, 0} is invalid`);
 
     isValidDistance(x2, y2, 0, 0)
-    ? console.log(`{${x2}, ${y2}} to {0, 0} is valid`)
-    : console.log(`{${x2}, ${y2}} to {0, 0} is invalid`);
+        ? console.log(`{${x2}, ${y2}} to {0, 0} is valid`)
+        : console.log(`{${x2}, ${y2}} to {0, 0} is invalid`);
 
-    isValidDistance(x1, y1, x2, y2) 
-    ? console.log(`{${x1}, ${y1}} to {${x2}, ${y2}} is valid`)
-    : console.log(`{${x1}, ${y1}} to {${x2}, ${y2}} is invalid`);
+    isValidDistance(x1, y1, x2, y2)
+        ? console.log(`{${x1}, ${y1}} to {${x2}, ${y2}} is valid`)
+        : console.log(`{${x1}, ${y1}} to {${x2}, ${y2}} is invalid`);
 
 }
 
