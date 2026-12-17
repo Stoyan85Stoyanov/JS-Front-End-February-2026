@@ -52,19 +52,10 @@ function checkFlights(input) {
 
     updates.forEach(update => {
         const [flightNumber, status] = update.split(" ");
-
-        // if (flightsObj[flightNumber]) {
-        //     flightsObj[flightNumber].Status = status;
-        // }
-
         flightsObj[flightNumber] && (flightsObj[flightNumber].Status = status);
     });
 
     Object.values(flightsObj).forEach(flight => {
-        // if (flight.Status === statusToCheck) {
-        //     console.log(flight);
-        // }
-
         flight.Status === statusToCheck && (console.log(flight));
 
     });
