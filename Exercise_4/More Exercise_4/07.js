@@ -1,3 +1,36 @@
+// function storeUniqueArrays(input) {
+
+//     const number = new Map(); 
+
+//     input.forEach((str, index) => {
+//         let array = JSON.parse(str);
+
+//         // възходящ ред
+//         let sorted = [...array].sort((x, y) => x - y);
+//         let key = JSON.stringify(sorted);
+
+//         if (!number.has(key)) {
+//             number.set(key, { arr: sorted, index });
+//         }
+//     });
+
+//     let resultNumber = Array.from(number.values());
+
+//     resultNumber.sort((x, y) => {
+
+//         if (x.arr.length !== y.arr.length) {
+//             return x.arr.length - y.arr.length;
+//         }
+//         return x.index - y.index;
+//     });
+
+//     resultNumber.forEach(object => {
+//         let desc = [...object.arr].sort((a, b) => b - a);
+//         console.log(`[${desc.join(', ')}]`);
+//     });
+// }
+
+
 function storeUniqueArrays(input) {
 
     const number = new Map(); 
@@ -5,13 +38,14 @@ function storeUniqueArrays(input) {
     input.forEach((str, index) => {
         let array = JSON.parse(str);
 
-        // възходящ ред
         let sorted = [...array].sort((x, y) => x - y);
         let key = JSON.stringify(sorted);
 
-        if (!number.has(key)) {
-            number.set(key, { arr: sorted, index });
-        }
+        // if (!number.has(key)) {
+        //     number.set(key, { arr: sorted, index });
+        // }
+
+        !number.has(key) && (number.set(key, { arr: sorted, index }));
     });
 
     let resultNumber = Array.from(number.values());
