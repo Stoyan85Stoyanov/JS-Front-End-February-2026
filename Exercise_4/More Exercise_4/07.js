@@ -41,10 +41,6 @@ function storeUniqueArrays(input) {
         let sorted = [...array].sort((x, y) => x - y);
         let key = JSON.stringify(sorted);
 
-        // if (!number.has(key)) {
-        //     number.set(key, { arr: sorted, index });
-        // }
-
         !number.has(key) && (number.set(key, { arr: sorted, index }));
     });
 
