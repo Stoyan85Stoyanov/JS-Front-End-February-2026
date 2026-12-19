@@ -1,3 +1,32 @@
+// function storeCars(input) {
+
+//     const garages = {};
+
+//     input.forEach(line => {
+
+//         let [garageNumber, carInfo] = line.split(' - ');
+
+//         // гаражът дали съществува
+//         if (!garages[garageNumber]) {
+//             garages[garageNumber] = [];
+//         }
+
+//         carInfo = carInfo.split(', ').map(pair => pair.replace(': ', ' - ')).join(', ');
+
+//         // Съхраняване на колата в гаража
+//         garages[garageNumber].push(carInfo);
+//     });
+
+
+//     for (const garage in garages) {
+//         console.log(`Garage № ${garage}`);
+//         garages[garage].forEach(car => {
+//             console.log(`--- ${car}`);
+//         });
+//     }
+// }
+
+
 function storeCars(input) {
 
     const garages = {};
@@ -6,14 +35,10 @@ function storeCars(input) {
 
         let [garageNumber, carInfo] = line.split(' - ');
 
-        // гаражът дали съществува
-        if (!garages[garageNumber]) {
-            garages[garageNumber] = [];
-        }
+        !garages[garageNumber] && (garages[garageNumber] = []);
 
         carInfo = carInfo.split(', ').map(pair => pair.replace(': ', ' - ')).join(', ');
 
-        // Съхраняване на колата в гаража
         garages[garageNumber].push(carInfo);
     });
 
