@@ -43,22 +43,24 @@ function storeCars(input) {
     });
 
 
-    for (const garage in garages) {
-        console.log(`Garage № ${garage}`);
+    Object.entries(garages).forEach(([garage]) => {
+        console.log(`Garage № ${garage}`)
         garages[garage].forEach(car => {
             console.log(`--- ${car}`);
+            
         });
-    }
+    });
 }
 
 
-// storeCars(['1 - color: blue, fuel type: diesel', 
-//     '1 - color: red, manufacture: Audi', 
-//     '2 - fuel type: petrol', 
-//     '4 - color: dark blue, fuel type: diesel, manufacture: Fiat']);
+storeCars(['1 - color: blue, fuel type: diesel', 
+    '1 - color: red, manufacture: Audi', 
+    '2 - fuel type: petrol', 
+    '4 - color: dark blue, fuel type: diesel, manufacture: Fiat']);
 
-storeCars(['1 - color: green, fuel type: petrol',
-    '1 - color: dark red, manufacture: WV',
-    '2 - fuel type: diesel',
-    '3 - color: dark blue, fuel type: petrol']
-);
+
+// storeCars(['1 - color: green, fuel type: petrol',
+//     '1 - color: dark red, manufacture: WV',
+//     '2 - fuel type: diesel',
+//     '3 - color: dark blue, fuel type: petrol']
+// );
