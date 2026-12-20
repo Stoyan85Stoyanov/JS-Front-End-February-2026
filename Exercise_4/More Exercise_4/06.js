@@ -51,11 +51,7 @@ function browserHistory(browser, actions) {
 
         let [command, site] = action.split(" ");
 
-        if (command === "Open") {
-
-            browser["Open Tabs"].push(site);
-            browser["Browser Logs"].push(action);
-        }
+        command === "Open" && (browser["Open Tabs"].push(site), browser["Browser Logs"].push(action));
 
         command === "Close" && (browser["Open Tabs"].includes(site)
             && (browser["Open Tabs"].splice(browser["Open Tabs"].indexOf(site), 1),
