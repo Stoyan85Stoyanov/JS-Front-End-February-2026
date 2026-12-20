@@ -57,10 +57,9 @@ function browserHistory(browser, actions) {
             browser["Browser Logs"].push(action);
         }
 
-        else if (command === "Close") {
-            browser["Open Tabs"].includes(site) && (browser["Open Tabs"].splice(browser["Open Tabs"].indexOf(site), 1),
-                browser["Recently Closed"].push(site), browser["Browser Logs"].push(action));
-        }
+        command === "Close" && (browser["Open Tabs"].includes(site)
+            && (browser["Open Tabs"].splice(browser["Open Tabs"].indexOf(site), 1),
+                browser["Recently Closed"].push(site), browser["Browser Logs"].push(action)));
     }
 
     console.log(browser["Browser Name"]
