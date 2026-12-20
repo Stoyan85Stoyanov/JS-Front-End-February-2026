@@ -1,3 +1,48 @@
+// function schoolRegister(input) {
+
+//     const register = {};
+
+//     for (let line of input) {
+//         let [namePart, gradePart, scorePart] = line.split(", ");
+
+//         let name = namePart.split(": ")[1];
+//         let grade = Number(gradePart.split(": ")[1]);
+//         let score = Number(scorePart.split(": ")[1]);
+
+//         if (score < 3) {
+//             continue;
+//         }
+
+//         let nextGrade = grade + 1;
+
+//         if (!register[nextGrade]) {
+//             register[nextGrade] = {
+//                 students: [],
+//                 scores: []
+//             };
+//         }
+
+//         register[nextGrade].students.push(name);
+//         register[nextGrade].scores.push(score);
+//     }
+
+//     Object.keys(register)
+//         .sort((a, b) => a - b)
+//         .forEach(grade => {
+//             let students = register[grade].students;
+//             let scores = register[grade].scores;
+
+//             let avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
+
+//             console.log(`${grade} Grade`);
+//             console.log(`List of students: ${students.join(", ")}`);
+//             console.log(`Average annual score from last year: ${avgScore.toFixed(2)}`);
+//             console.log();
+//         });
+// }
+
+
+
 function schoolRegister(input) {
 
     const register = {};
@@ -15,12 +60,11 @@ function schoolRegister(input) {
 
         let nextGrade = grade + 1;
 
-        if (!register[nextGrade]) {
-            register[nextGrade] = {
-                students: [],
-                scores: []
-            };
-        }
+        !register[nextGrade] && (register[nextGrade] = {
+            students: [],
+            scores: []
+        });
+
 
         register[nextGrade].students.push(name);
         register[nextGrade].scores.push(score);
@@ -43,7 +87,7 @@ function schoolRegister(input) {
 
 
 schoolRegister([
-"Student name: Mark, Grade: 8, Graduated with an average score: 4.75",
+    "Student name: Mark, Grade: 8, Graduated with an average score: 4.75",
     "Student name: Ethan, Grade: 9, Graduated with an average score: 5.66",
     "Student name: George, Grade: 8, Graduated with an average score: 2.83",
     "Student name: Steven, Grade: 10, Graduated with an average score: 4.20",
