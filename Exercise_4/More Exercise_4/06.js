@@ -17,7 +17,7 @@
 //             browser["Open Tabs"].push(site);
 //             browser["Browser Logs"].push(action);
 //         } 
-        
+
 //         else if (command === "Close") {
 
 //             if (browser["Open Tabs"].includes(site)) {
@@ -55,23 +55,18 @@ function browserHistory(browser, actions) {
 
             browser["Open Tabs"].push(site);
             browser["Browser Logs"].push(action);
-        } 
-        
-        else if (command === "Close") {
+        }
 
-            if (browser["Open Tabs"].includes(site)) {
-                let index = browser["Open Tabs"].indexOf(site);
-                browser["Open Tabs"].splice(index, 1);
-                browser["Recently Closed"].push(site);
-                browser["Browser Logs"].push(action);
-            }
+        else if (command === "Close") {
+            browser["Open Tabs"].includes(site) && (browser["Open Tabs"].splice(browser["Open Tabs"].indexOf(site), 1),
+                browser["Recently Closed"].push(site), browser["Browser Logs"].push(action));
         }
     }
 
-    console.log(browser["Browser Name"] 
-    +"\n"+ `Open Tabs: ${browser["Open Tabs"].join(", ")}`
-    +"\n"+ `Recently Closed: ${browser["Recently Closed"].join(", ")}`
-    +"\n"+ `Browser Logs: ${browser["Browser Logs"].join(", ")}`);
+    console.log(browser["Browser Name"]
+        + "\n" + `Open Tabs: ${browser["Open Tabs"].join(", ")}`
+        + "\n" + `Recently Closed: ${browser["Recently Closed"].join(", ")}`
+        + "\n" + `Browser Logs: ${browser["Browser Logs"].join(", ")}`);
 
 }
 
@@ -84,9 +79,11 @@ function browserHistory(browser, actions) {
 // );
 
 
-browserHistory({"Browser Name":"Mozilla Firefox",
-    "Open Tabs":["YouTube"],
-    "Recently Closed":["Gmail", "Dropbox"],
-    "Browser Logs":["Open Gmail", "Close Gmail", "Open Dropbox", "Open YouTube", "Close Dropbox"]},
+browserHistory({
+    "Browser Name": "Mozilla Firefox",
+    "Open Tabs": ["YouTube"],
+    "Recently Closed": ["Gmail", "Dropbox"],
+    "Browser Logs": ["Open Gmail", "Close Gmail", "Open Dropbox", "Open YouTube", "Close Dropbox"]
+},
     ["Open Wikipedia", "Clear History and Cache", "Open Twitter"]
 );
