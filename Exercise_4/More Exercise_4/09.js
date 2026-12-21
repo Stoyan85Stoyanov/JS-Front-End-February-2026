@@ -37,7 +37,7 @@
 //         }
 //     }
 
-    
+
 //     const sortedLeaders = Object.entries(leaders)
 //         .map(([leader, armies]) => {
 //             const totalArmy = Object.values(armies).reduce((a, b) => a + b, 0);
@@ -45,7 +45,7 @@
 //         })
 //         .sort((a, b) => b.totalArmy - a.totalArmy);
 
-   
+
 //     for (let leaderObj of sortedLeaders) {
 //         console.log(`${leaderObj.leader}: ${leaderObj.totalArmy}`);
 //         const sortedArmies = Object.entries(leaderObj.armies)
@@ -68,11 +68,7 @@ function armyLeaderInfo(input) {
         if (line.includes("arrives")) {
             const leader = line.replace(" arrives", "");
 
-            // if (!leaders[leader]) {
-            //     leaders[leader] = {};
-            // }
-
-          !leaders[leader] && (leaders[leader] = {});  
+            !leaders[leader] && (leaders[leader] = {});
 
         } else if (line.includes(":")) {
             const [leader, armyData] = line.split(": ");
@@ -93,14 +89,12 @@ function armyLeaderInfo(input) {
                     break;
                 }
             }
-
-        } else if (line.includes("defeated")) {
-            const leader = line.replace(" defeated", "");
-            delete leaders[leader];
         }
+
+        line.includes("defeated") && (delete leaders[line.replace(" defeated", "")]);
     }
 
-    
+
     const sortedLeaders = Object.entries(leaders)
         .map(([leader, armies]) => {
             const totalArmy = Object.values(armies).reduce((a, b) => a + b, 0);
@@ -108,7 +102,7 @@ function armyLeaderInfo(input) {
         })
         .sort((a, b) => b.totalArmy - a.totalArmy);
 
-   
+
     for (let leaderObj of sortedLeaders) {
         console.log(`${leaderObj.leader}: ${leaderObj.totalArmy}`);
         const sortedArmies = Object.entries(leaderObj.armies)
