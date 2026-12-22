@@ -42,7 +42,7 @@ function processComments(input) {
     let articles = [];
     let comments = {};
 
-    for (let line of input) {
+    input.forEach(line => {
 
         if (line.startsWith('user ')) {
             users.push(line.split(' ')[1]);
@@ -60,7 +60,7 @@ function processComments(input) {
             users.includes(user) && articles.includes(article)
                 && (comments[article].push({ user, title, content }));
         }
-    }
+    });
 
     Object.entries(comments)
         .sort((a, b) => b[1].length - a[1].length)
@@ -72,14 +72,14 @@ function processComments(input) {
 }
 
 
-processComments(['user aUser123', 
-    'someUser posts on someArticle: NoTitle, stupidComment', 
-    'article Books', 'article Movies', 'article Shopping', 
-    'user someUser', 'user uSeR4', 'user lastUser', 
+processComments(['user aUser123',
+    'someUser posts on someArticle: NoTitle, stupidComment',
+    'article Books', 'article Movies', 'article Shopping',
+    'user someUser', 'user uSeR4', 'user lastUser',
     'uSeR4 posts on Books: I like books, I do really like them',
-     'uSeR4 posts on Movies: I also like movies, I really do', 
-     'someUser posts on Shopping: title, I go shopping every day', 
-     'someUser posts on Movies: Like, I also like movies very much']);
+    'uSeR4 posts on Movies: I also like movies, I really do',
+    'someUser posts on Shopping: title, I go shopping every day',
+    'someUser posts on Movies: Like, I also like movies very much']);
 
 
 
