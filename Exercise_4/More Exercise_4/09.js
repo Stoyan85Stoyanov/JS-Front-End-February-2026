@@ -119,7 +119,7 @@ function armyLeaderInfo(input) {
 
     const leaders = {};
 
-    for (let line of input) {
+    input.forEach(line => {
 
         if (line.includes("arrives")) {
             const leader = line.replace(" arrives", "");
@@ -148,7 +148,8 @@ function armyLeaderInfo(input) {
         }
 
         line.includes("defeated") && (delete leaders[line.replace(" defeated", "")]);
-    }
+    });
+
 
 
     const sortedLeaders = Object.entries(leaders)
