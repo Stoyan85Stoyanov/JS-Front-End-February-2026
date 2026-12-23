@@ -1,9 +1,54 @@
+// function organizeShelves(input) {
+
+//     const shelves = {};
+
+
+//     for (const line of input) {
+
+//         if (line.includes("->")) {
+//             const [id, genre] = line.split(" -> ").map(s => s.trim());
+
+//             if (!shelves[id]) {
+//                 shelves[id] = { genre, books: [] };
+//             }
+
+//         } else if (line.includes(":")) {
+//             const [bookPart, genrePart] = line.split(", ");
+//             const [title, author] = bookPart.split(": ").map(s => s.trim());
+//             const genre = genrePart.trim();
+
+
+//             for (const id in shelves) {
+
+//                 if (shelves[id].genre === genre) {
+//                     shelves[id].books.push({ title, author });
+//                     break;
+//                 }
+//             }
+//         }
+//     }
+
+//     // Convert shelves object to array for sorting
+//     const sortedShelves = Object.entries(shelves)
+//         .sort((a, b) => b[1].books.length - a[1].books.length);
+
+
+//     for (const [id, shelf] of sortedShelves) {
+//         console.log(`${id} ${shelf.genre}: ${shelf.books.length}`);
+//         shelf.books.sort((a, b) => a.title.localeCompare(b.title))
+//             .forEach(book => {
+//                 console.log(`--> ${book.title}: ${book.author}`);
+//             });
+//     }
+// }
+
+
+
 function organizeShelves(input) {
 
     const shelves = {};
 
-
-    for (const line of input) {
+    input.forEach(line => {
 
         if (line.includes("->")) {
             const [id, genre] = line.split(" -> ").map(s => s.trim());
@@ -26,9 +71,9 @@ function organizeShelves(input) {
                 }
             }
         }
-    }
+    });
 
-    // Convert shelves object to array for sorting
+
     const sortedShelves = Object.entries(shelves)
         .sort((a, b) => b[1].books.length - a[1].books.length);
 
