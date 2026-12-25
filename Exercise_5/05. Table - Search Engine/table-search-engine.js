@@ -34,28 +34,49 @@
 
 
 
+// function solve() {
+
+//    const tableRows = document.querySelectorAll('.container tbody tr');
+//    const searchInput = document.getElementById("searchField");
+
+//    const searchQuery = searchInput.value;
+
+//    for (const row of tableRows) {
+
+//       const match = Array
+//          .from(row.children)
+//          .some(cell => searchQuery !== "" && cell.innerText.includes(searchQuery));
+
+
+//       if (match) {
+//          row.classList.add("select");
+
+//       } else {
+//          row.classList.remove("select");
+//       }
+//    }
+
+
+//    searchInput.value = '';
+// }
+
+
+
 function solve() {
 
    const tableRows = document.querySelectorAll('.container tbody tr');
    const searchInput = document.getElementById("searchField");
-
    const searchQuery = searchInput.value;
 
-   for (const row of tableRows) {
-
+   tableRows.forEach(row => {
       const match = Array
          .from(row.children)
          .some(cell => searchQuery !== "" && cell.innerText.includes(searchQuery));
 
-
-      if (match) {
-         row.classList.add("select");
-
-      } else {
-         row.classList.remove("select");
-      }
-   }
-
+        match
+         ? row.classList.add("select")
+         : row.classList.remove("select");  
+   });
 
    searchInput.value = '';
 }
