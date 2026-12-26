@@ -141,7 +141,7 @@ function solve() {
     for (const entry of data) {
         const [name, workersData] = entry.split(" - ");
 
-           !restaurants.hasOwnProperty(name) && (restaurants[name] = { workers: [] });
+        !restaurants.hasOwnProperty(name) && (restaurants[name] = { workers: [] });
 
         for (const pair of workersData.split(", ")) {
             const [worker, salary] = pair.split(" ");
@@ -156,9 +156,9 @@ function solve() {
         let averageSalary = 0;
         let maxSalary = 0;
 
-        salaries.length !== 0 
-        && (averageSalary = salaries.reduce((acc, salary) => acc + salary, 0) / salaries.length, 
-        maxSalary = Math.max(...salaries));
+        salaries.length !== 0
+            && (averageSalary = salaries.reduce((acc, salary) => acc + salary, 0) / salaries.length,
+                maxSalary = Math.max(...salaries));
 
         restaurants[restaurant].averageSalary = averageSalary;
         restaurants[restaurant].maxSalary = maxSalary;
@@ -168,9 +168,10 @@ function solve() {
     let bestRestaurant = null;
 
     for (const current in restaurants) {
-        if (bestRestaurant == null || restaurants[current].averageSalary > restaurants[bestRestaurant].averageSalary) {
-            bestRestaurant = current;
-        }
+
+        bestRestaurant == null || restaurants[current].averageSalary > restaurants[bestRestaurant].averageSalary
+            && (bestRestaurant = current);
+
     }
 
 
