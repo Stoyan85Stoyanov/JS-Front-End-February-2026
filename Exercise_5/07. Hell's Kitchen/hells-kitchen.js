@@ -66,6 +66,68 @@
 
 
 
+// function solve() {
+
+//     const inputElement = document.querySelector("textarea");
+//     const bestRestaurantOutput = document.querySelector("div#bestRestaurant > p");
+//     const workersOutput = document.querySelector("div#workers > p");
+//     const data = JSON.parse(inputElement.value);
+
+//     const restaurants = {};
+
+
+//     for (const entry of data) {
+//         const [name, workersData] = entry.split(" - ");
+
+//         if (!restaurants.hasOwnProperty(name)) {
+//             restaurants[name] = { workers: [] };
+//         }
+
+//         for (const pair of workersData.split(", ")) {
+//             const [worker, salary] = pair.split(" ");
+//             restaurants[name].workers.push({ name: worker, salary: Number(salary) });
+//         }
+//     }
+
+
+//     for (const restaurant in restaurants) {
+//         const salaries = restaurants[restaurant].workers.map(w => w.salary);
+
+//         let averageSalary = 0;
+//         let maxSalary = 0;
+
+//         if (salaries.length !== 0) {
+//             averageSalary = salaries.reduce((acc, salary) => acc + salary, 0) / salaries.length;
+//             maxSalary = Math.max(...salaries);
+
+//         }
+
+//         restaurants[restaurant].averageSalary = averageSalary;
+//         restaurants[restaurant].maxSalary = maxSalary;
+//     }
+
+
+//     let bestRestaurant = null;
+
+//     for (const current in restaurants) {
+//         if (bestRestaurant == null || restaurants[current].averageSalary > restaurants[bestRestaurant].averageSalary) {
+//             bestRestaurant = current;
+//         }
+//     }
+
+
+//     if (bestRestaurant == null) {
+//         bestRestaurantOutput.textContent = "";
+//         workersOutput.textContent = "";
+
+//     } else {
+//         bestRestaurantOutput.textContent = `Name: ${bestRestaurant} Average Salary: ${restaurants[bestRestaurant].averageSalary.toFixed(2)} Best Salary: ${restaurants[bestRestaurant].maxSalary.toFixed(2)}`;
+//         workersOutput.textContent = restaurants[bestRestaurant].workers.sort((a, b) => b.salary - a.salary).map(z => `Name: ${z.name} With Salary: ${z.salary}`).join(" ");
+//     }
+// } 
+
+
+
 function solve() {
 
     const inputElement = document.querySelector("textarea");
@@ -79,9 +141,7 @@ function solve() {
     for (const entry of data) {
         const [name, workersData] = entry.split(" - ");
 
-        if (!restaurants.hasOwnProperty(name)) {
-            restaurants[name] = { workers: [] };
-        }
+           !restaurants.hasOwnProperty(name) && (restaurants[name] = { workers: [] });
 
         for (const pair of workersData.split(", ")) {
             const [worker, salary] = pair.split(" ");
