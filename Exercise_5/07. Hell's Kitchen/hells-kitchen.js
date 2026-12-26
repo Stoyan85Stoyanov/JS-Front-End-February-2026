@@ -137,7 +137,7 @@ function solve() {
 
     const restaurants = {};
 
-
+    
     for (const entry of data) {
         const [name, workersData] = entry.split(" - ");
 
@@ -171,16 +171,14 @@ function solve() {
 
         (bestRestaurant == null || restaurants[current].averageSalary > restaurants[bestRestaurant].averageSalary)
             && (bestRestaurant = current);
-
     }
 
 
-    if (bestRestaurant == null) {
-        bestRestaurantOutput.textContent = "";
-        workersOutput.textContent = "";
-
-    } else {
-        bestRestaurantOutput.textContent = `Name: ${bestRestaurant} Average Salary: ${restaurants[bestRestaurant].averageSalary.toFixed(2)} Best Salary: ${restaurants[bestRestaurant].maxSalary.toFixed(2)}`;
-        workersOutput.textContent = restaurants[bestRestaurant].workers.sort((a, b) => b.salary - a.salary).map(z => `Name: ${z.name} With Salary: ${z.salary}`).join(" ");
-    }
+    bestRestaurant == null
+        ? (bestRestaurantOutput.textContent = ""
+            , workersOutput.textContent = "")
+        : (bestRestaurantOutput.textContent =
+            `Name: ${bestRestaurant} Average Salary: ${restaurants[bestRestaurant].averageSalary.toFixed(2)} Best Salary: ${restaurants[bestRestaurant].maxSalary.toFixed(2)}`,
+            workersOutput.textContent =
+            restaurants[bestRestaurant].workers.sort((a, b) => b.salary - a.salary).map(z => `Name: ${z.name} With Salary: ${z.salary}`).join(" "));
 } 
