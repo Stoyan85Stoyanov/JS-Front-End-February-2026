@@ -156,11 +156,9 @@ function solve() {
         let averageSalary = 0;
         let maxSalary = 0;
 
-        if (salaries.length !== 0) {
-            averageSalary = salaries.reduce((acc, salary) => acc + salary, 0) / salaries.length;
-            maxSalary = Math.max(...salaries);
-
-        }
+        salaries.length !== 0 
+        && (averageSalary = salaries.reduce((acc, salary) => acc + salary, 0) / salaries.length, 
+        maxSalary = Math.max(...salaries));
 
         restaurants[restaurant].averageSalary = averageSalary;
         restaurants[restaurant].maxSalary = maxSalary;
