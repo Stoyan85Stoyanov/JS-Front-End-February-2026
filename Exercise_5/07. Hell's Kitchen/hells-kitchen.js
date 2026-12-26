@@ -169,7 +169,7 @@ function solve() {
 
     for (const current in restaurants) {
 
-        bestRestaurant == null || restaurants[current].averageSalary > restaurants[bestRestaurant].averageSalary
+        (bestRestaurant == null || restaurants[current].averageSalary > restaurants[bestRestaurant].averageSalary)
             && (bestRestaurant = current);
 
     }
