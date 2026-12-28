@@ -145,7 +145,6 @@ function solve() {
                 sudokuTable.style.border = "2px solid red");
     });
 
-
     solutionForm.addEventListener("reset", () => {
         resultContainer.textContent = "";
         sudokuTable.style.border = "";
@@ -169,9 +168,7 @@ function solve() {
                     return false;
                 }
 
-                if (!verticalChecker.hasOwnProperty(j)) {
-                    verticalChecker[j] = {};
-                }
+                !verticalChecker.hasOwnProperty(j) && (verticalChecker[j] = {});
 
                 if (verticalChecker[j].hasOwnProperty(values[j])) {
                     return false;
