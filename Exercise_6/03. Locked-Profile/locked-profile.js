@@ -52,14 +52,21 @@ function solve() {
             event.preventDefault();
             event.stopPropagation();
 
-            if (unlockInput.checked) {
+            // if (unlockInput.checked) {
 
-                isExpanded
+            //     isExpanded
+            //         ? (hiddenFieldsContainer.style.display = "", button.textContent = "Show more")
+            //         : (hiddenFieldsContainer.style.display = "block", button.textContent = "Show less");
+
+            //     isExpanded = !isExpanded;
+            // }
+
+            unlockInput.checked
+                && (isExpanded
                     ? (hiddenFieldsContainer.style.display = "", button.textContent = "Show more")
-                    : (hiddenFieldsContainer.style.display = "block", button.textContent = "Show less");
+                    : (hiddenFieldsContainer.style.display = "block", button.textContent = "Show less"))
+            isExpanded = !isExpanded;
 
-                isExpanded = !isExpanded;
-            }
         });
     }
 }
