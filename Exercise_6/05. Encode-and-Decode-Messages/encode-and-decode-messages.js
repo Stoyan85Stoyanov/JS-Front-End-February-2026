@@ -73,15 +73,13 @@ function solve() {
         (encodeTextarea.value.length > 0)
             && (decodeTextarea.value = encodeMessage(encodeTextarea.value, 1),
                 encodeTextarea.value = "");
-
     });
 
     decodeButton.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
 
-        if (decodeTextarea.value.length > 0) {
-            decodeTextarea.value = encodeMessage(decodeTextarea.value, -1);
-        }
+        (decodeTextarea.value.length > 0)
+            && (decodeTextarea.value = encodeMessage(decodeTextarea.value, -1));
     });
 }
