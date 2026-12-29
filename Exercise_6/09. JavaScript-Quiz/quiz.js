@@ -85,15 +85,11 @@ function solve() {
       (event.target.textContent === correctAnswers[current]) && (rightAnswers++);
 
       sections[current].classList.add('hidden');
-
       current++;
 
-      if (current < sections.length) {
-        sections[current].classList.remove('hidden');
-
-      } else {
-        showResult();
-      }
+      current < sections.length
+      ? sections[current].classList.remove('hidden')
+      : showResult();
 
     });
   });
