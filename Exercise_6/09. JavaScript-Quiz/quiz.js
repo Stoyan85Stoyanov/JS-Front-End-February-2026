@@ -88,26 +88,21 @@ function solve() {
       current++;
 
       current < sections.length
-      ? sections[current].classList.remove('hidden')
-      : showResult();
+        ? sections[current].classList.remove('hidden')
+        : showResult();
 
     });
   });
 
   function showResult() {
     results.style.display = 'block';
-
     const h1 = document.createElement('h1');
 
-    if (rightAnswers === 3) {
-      h1.textContent = 'You are recognized as top JavaScript fan!';
-
-    } else if (rightAnswers === 1) {
-      h1.textContent = `You have ${rightAnswers} right answer`;
-
-    } else {
-      h1.textContent = `You have ${rightAnswers} right answers`;
-    }
+    rightAnswers === 3
+      ? h1.textContent = 'You are recognized as top JavaScript fan!' :
+      rightAnswers === 1
+        ? h1.textContent = `You have ${rightAnswers} right answer`
+        : h1.textContent = `You have ${rightAnswers} right answers`;
 
     results.appendChild(h1);
   }
