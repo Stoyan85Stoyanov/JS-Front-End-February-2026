@@ -173,17 +173,17 @@ function solve(input) {
 
 
 solve([
-  "3",
-  "Arthur warrior swordsmanship,shield",
-  "Merlin mage fireball,teleport",
-  "Gwen healer healing,alchemy",
-  "Perform / Arthur / warrior / swordsmanship",
-  "Perform / Merlin / warrior / fireball",
-  "Learn Skill / Gwen / purification",
-  "Perform / Gwen / healer / purification",
-  "Reassign / Merlin / healer",
-  "Perform / Merlin / healer / teleport",
-  "End"
+    "3",
+    "Arthur warrior swordsmanship,shield",
+    "Merlin mage fireball,teleport",
+    "Gwen healer healing,alchemy",
+    "Perform / Arthur / warrior / swordsmanship",
+    "Perform / Merlin / warrior / fireball",
+    "Learn Skill / Gwen / purification",
+    "Perform / Gwen / healer / purification",
+    "Reassign / Merlin / healer",
+    "Perform / Merlin / healer / teleport",
+    "End"
 ]
 );
 
