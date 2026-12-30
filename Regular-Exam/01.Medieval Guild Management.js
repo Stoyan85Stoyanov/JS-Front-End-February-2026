@@ -112,6 +112,7 @@ function solve(input) {
         addMember(name, role, skills);
     }
 
+    
     function performAction(name, role, skill) {
         const member = guild.find(m => m.name === name);
 
@@ -120,14 +121,13 @@ function solve(input) {
         : console.log(`${name} cannot perform the skill: ${skill}.`);
     }
 
+
     function reassignRole(name, newRole) {
         const member = guild.find(m => m.name === name);
 
-        if (member) {
-            member.role = newRole;
-            console.log(`${name} has been reassigned to: ${newRole}`);
-        }
+        member && (member.role = newRole, console.log(`${name} has been reassigned to: ${newRole}`));
     }
+
 
     function learnSkill(name, newSkill) {
         const member = guild.find(m => m.name === name);
