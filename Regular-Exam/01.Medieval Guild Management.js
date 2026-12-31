@@ -131,14 +131,14 @@ function solve(input) {
     function learnSkill(name, newSkill) {
         const member = guild.find(m => m.name === name);
 
-        if (member) {
-            member.skills.includes(newSkill)
+        member
+            && (member.skills.includes(newSkill)
                 ? console.log(`${name} already knows the skill: ${newSkill}.`)
                 : (member.skills.push(newSkill),
-                    console.log(`${name} has learned a new skill: ${newSkill}.`));
-        }
+                    console.log(`${name} has learned a new skill: ${newSkill}.`)));
     }
 
+    
     let currentCommand = input.shift();
 
     while (currentCommand !== "End") {
@@ -172,37 +172,37 @@ function solve(input) {
 }
 
 
-solve([
-    "3",
-    "Arthur warrior swordsmanship,shield",
-    "Merlin mage fireball,teleport",
-    "Gwen healer healing,alchemy",
-    "Perform / Arthur / warrior / swordsmanship",
-    "Perform / Merlin / warrior / fireball",
-    "Learn Skill / Gwen / purification",
-    "Perform / Gwen / healer / purification",
-    "Reassign / Merlin / healer",
-    "Perform / Merlin / healer / teleport",
-    "End"
-]
-);
-
-
 // solve([
-//     "4",
-//     "Lancelot knight jousting,swordplay",
-//     "Morgana sorceress dark_magic,illusion",
-//     "Robin archer archery,stealth",
-//     "Galahad paladin healing,swordplay",
-//     "Perform / Robin / archer / archery",
-//     "Perform / Morgana / knight / illusion",
-//     "Learn Skill / Lancelot / swordplay",
-//     "Learn Skill / Robin / tracking",
-//     "Learn Skill / Robin / tracking",
-//     "Reassign / Galahad / warrior",
-//     "Perform / Galahad / warrior / healing",
-//     "Reassign / Galahad / healer",
-//     "Perform / Galahad / healer / healing",
+//     "3",
+//     "Arthur warrior swordsmanship,shield",
+//     "Merlin mage fireball,teleport",
+//     "Gwen healer healing,alchemy",
+//     "Perform / Arthur / warrior / swordsmanship",
+//     "Perform / Merlin / warrior / fireball",
+//     "Learn Skill / Gwen / purification",
+//     "Perform / Gwen / healer / purification",
+//     "Reassign / Merlin / healer",
+//     "Perform / Merlin / healer / teleport",
 //     "End"
 // ]
 // );
+
+
+solve([
+    "4",
+    "Lancelot knight jousting,swordplay",
+    "Morgana sorceress dark_magic,illusion",
+    "Robin archer archery,stealth",
+    "Galahad paladin healing,swordplay",
+    "Perform / Robin / archer / archery",
+    "Perform / Morgana / knight / illusion",
+    "Learn Skill / Lancelot / swordplay",
+    "Learn Skill / Robin / tracking",
+    "Learn Skill / Robin / tracking",
+    "Reassign / Galahad / warrior",
+    "Perform / Galahad / warrior / healing",
+    "Reassign / Galahad / healer",
+    "Perform / Galahad / healer / healing",
+    "End"
+]
+);
