@@ -110,8 +110,8 @@ function solve(inputData) {
                 let skill = items[3];
 
                 (currentAstronaut.section === section && currentAstronaut.skills.includes(skill))
-                ? console.log(`${astronautName} has successfully performed the skill: ${skill}!`)
-                : console.log(`${astronautName} cannot perform the skill: ${skill}.`);
+                    ? console.log(`${astronautName} has successfully performed the skill: ${skill}!`)
+                    : console.log(`${astronautName} cannot perform the skill: ${skill}.`);
 
                 break;
 
@@ -126,13 +126,11 @@ function solve(inputData) {
             case "Learn Skill":
                 let newSkill = items[2];
 
-                if (currentAstronaut.skills.includes(newSkill)) {
-                    console.log(`${astronautName} already knows the skill: ${newSkill}.`);
+                currentAstronaut.skills.includes(newSkill)
+                    ? console.log(`${astronautName} already knows the skill: ${newSkill}.`)
+                    : (console.log(`${astronautName} has learned a new skill: ${newSkill}.`),
+                        currentAstronaut.skills.push(newSkill));
 
-                } else {
-                    console.log(`${astronautName} has learned a new skill: ${newSkill}.`);
-                    currentAstronaut.skills.push(newSkill);
-                }
         }
     }
 
