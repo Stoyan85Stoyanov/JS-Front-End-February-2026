@@ -135,7 +135,7 @@ function solve(inputData) {
     }
 
     astronauts.forEach(astronaut => {
-        let skills = astronaut.skills.sort((x, y) => x.localeCompare(y));
+        let skills = astronaut.skills.sort((a, b) => a.localeCompare(b));
         console.log(`Astronaut: ${astronaut.name}, Section: ${astronaut.section}, Skills: ${skills.join(", ")}`);
 
     });
